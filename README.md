@@ -2,6 +2,8 @@
 
 Asisten balas ulasan Shopee untuk seller UMKM. Tempel ulasan pembeli, Balesin mendeteksi kendalanya, lalu menyusun draf balasan yang sopan dan siap kirim.
 
+**Buka aplikasi:** https://twn9-tech.github.io/balesin/
+
 Aplikasi ini **tidak terhubung ke akun Shopee**. Balesin hanya membantu menulis teks balasan; Anda tetap menempel dan mengirimnya sendiri lewat Seller Centre. Balesin tidak pernah meminta password, OTP, atau token akun.
 
 ## Fitur
