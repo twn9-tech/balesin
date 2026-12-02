@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Balesin — Asisten Balas Ulasan Shopee</title>
+  <meta name="description" content="Tempel ulasan Shopee, deteksi kendalanya, dan dapatkan draf balasan siap kirim dalam hitungan detik. Bekerja offline, tanpa login, data tersimpan di perangkat Anda.">
+  <meta name="theme-color" content="#080b12">
+  <link rel="manifest" href="manifest.json">
+  <meta name="application-name" content="Balesin">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Balesin">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8L19 13"/><path d="M17.8 6.2L19 5"/><path d="M3 21l9-9"/><path d="M12.2 6.2L11 5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><line x1="4" y1="7" x2="20" y2="7"/><path d="M16 11a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#alat">Lewati ke alat balas</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Balesin, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+        <span class="brand-text">Balesin<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigasi utama">
+        <a href="#alat">Alat</a>
+        <a href="#template">Template</a>
+        <a href="#riwayat">Riwayat</a>
+        <a href="#tips">Tips</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm js-install" id="installBtn" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Instal</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Asisten balas ulasan Shopee</p>
+          <h1>Balas ulasan <span class="grad-text">tanpa mikir lama.</span></h1>
+          <p class="lede">Tempel ulasan pembeli, biarkan Balesin mendeteksi kendalanya, lalu salin balasan yang siap kirim. Bekerja offline, tanpa login, dan tidak mengirim data ke mana pun.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#alat">
+              Coba alatnya
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#template">Lihat template</a>
+          </div>
+          <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Gratis, tanpa akun, data tersimpan di perangkat Anda.</p>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="chat-window">
+            <div class="chat-top">
+              <span class="chat-dot"></span>
+              <span class="chat-title">Seller Centre · Ulasan</span>
+              <span class="chat-live">live</span>
+            </div>
+            <div class="chat-body">
+              <div class="bubble incoming">
+                <div class="bubble-head"><span>Pembeli</span><span class="mini-stars">★★☆☆☆</span></div>
+                <p>“Barangnya sampai, tapi ukurannya kekecilan dan solnya lepas.”</p>
+                <span class="bubble-time">09.41</span>
+              </div>
+              <div class="bubble reply">
+                <div class="bubble-head">
+                  <span><svg class="icon"><use href="#i-spark"/></svg> Draf Balesin</span>
+                  <span class="tag">Salah ukuran</span>
+                </div>
+                <p>“Mohon maaf atas ketidaksesuaian pesanan, Kak. Boleh kirimkan foto produk dan labelnya lewat chat? Kami bantu proses tukar sesuai kebijakan Shopee.”</p>
+                <span class="bubble-time">09.41 · siap kirim</span>
+              </div>
+            </div>
+            <div class="chat-foot">
+              <span class="typing"><i></i><i></i><i></i></span>
+              <span>Menyusun balasan sopan…</span>
+              <span class="chat-badge">±3 detik</span>
+            </div>
+          </div>
+          <div class="float-note float-note-1"><svg class="icon"><use href="#i-shield"/></svg> Data tetap di HP</div>
+          <div class="float-note float-note-2"><svg class="icon"><use href="#i-check"/></svg> 11 skenario</div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="steps reveal">
+          <div class="step"><span class="step-no">01</span><p><strong>Tempel ulasan</strong> dari Seller Centre.</p></div>
+          <div class="step"><span class="step-no">02</span><p><strong>Pilih nada</strong> dan biarkan kategori terdeteksi.</p></div>
+          <div class="step"><span class="step-no">03</span><p><strong>Salin balasan</strong>, kirim dari Seller Centre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ALAT ============ -->
+    <section class="section" id="alat">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Alat balas</p>
+          <h2>Dari ulasan jadi balasan siap kirim</h2>
+          <p>Deteksi kategori berbasis kata kunci, 3 nada balasan, dan variasi kalimat agar balasan tidak terasa kaku. Semua berjalan di browser Anda.</p>
+        </div>
+
+        <div class="mode-tabs reveal" role="tablist" aria-label="Mode alat">
+          <button class="mode-tab is-active" id="modeSingleBtn" type="button" role="tab" aria-selected="true" aria-controls="panelSingle" data-mode="single">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Satu ulasan
+          </button>
+          <button class="mode-tab" id="modeBatchBtn" type="button" role="tab" aria-selected="false" aria-controls="panelBatch" data-mode="batch">
+            <svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg> Banyak ulasan
+          </button>
+        </div>
+
+        <!-- Mode tunggal -->
+        <div class="mode-panel" id="panelSingle" role="tabpanel" aria-labelledby="modeSingleBtn">
+          <div class="workspace">
+            <form class="card form-card" id="replyForm" novalidate>
+              <div class="card-head">
+                <div>
+                  <h3>Detail ulasan</h3>
+                  <p class="card-sub">Isi yang Anda tahu — kolom opsional boleh dikosongkan.</p>
+                </div>
+              </div>
+
+              <div class="rating-row">
+                <div class="field">
+                  <span class="label" id="ratingLabel">Rating pembeli</span>
+                  <div class="stars" id="ratingStars" role="radiogroup" aria-labelledby="ratingLabel">
+                    <button class="star" type="button" role="radio" aria-checked="true" aria-label="1 bintang" data-value="1">★</button>
+                    <button class="star" type="button" role="radio" aria-checked="false" aria-label="2 bintang" data-value="2">★</button>
+                    <button class="star" type="button" role="radio" aria-checked="false" aria-label="3 bintang" data-value="3">★</button>
+                    <button class="star" type="button" role="radio" aria-checked="false" aria-label="4 bintang" data-value="4">★</button>
+                    <button class="star" type="button" role="radio" aria-checked="true" aria-label="5 bintang" data-value="5">★</button>
+                  </div>
+                  <p class="hint" id="ratingHint">5 bintang — sangat puas</p>
+                </div>
+                <div class="field">
+                  <label for="category">Kategori masalah</label>
+                  <select id="category">
+                    <option value="auto">Deteksi otomatis</option>
+                  </select>
+                  <p class="hint" id="detectHint">Kategori terdeteksi otomatis saat Anda mengetik.</p>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="buyer">Nama pembeli <span class="opt">opsional</span></label>
+                  <input id="buyer" type="text" autocomplete="off" maxlength="40" placeholder="Contoh: Rina">
+                </div>
+                <div class="field">
+                  <label for="product">Nama produk <span class="opt">opsional</span></label>
+                  <input id="product" type="text" autocomplete="off" maxlength="80" placeholder="Contoh: Blender Mini">
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="review">Teks ulasan</label>
+                  <button class="link-btn" id="sampleBtn" type="button">Isi contoh</button>
+                </div>
+                <textarea id="review" rows="5" placeholder="Tempel ulasan dari Seller Centre di sini…"></textarea>
+              </div>
+
+              <div class="field">
+                <span class="label">Nada balasan</span>
+                <div class="segmented" id="toneGroup" role="radiogroup" aria-label="Nada balasan">
+                  <label><input type="radio" name="tone" value="ramah" checked><span>Ramah</span></label>
+                  <label><input type="radio" name="tone" value="formal"><span>Formal</span></label>
+                  <label><input type="radio" name="tone" value="singkat"><span>Singkat</span></label>
+                </div>
+              </div>
+
+              <details class="settings">
+                <summary><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Pengaturan toko <span class="opt">opsional</span></summary>
+                <div class="settings-grid">
+                  <div class="field">
+                    <label for="storeName">Nama toko</label>
+                    <input id="storeName" type="text" autocomplete="off" maxlength="40" placeholder="Contoh: Toko Sejahtera">
+                  </div>
+                  <label class="check">
+                    <input id="signatureToggle" type="checkbox" checked>
+                    <span>Tambahkan tanda tangan nama toko di akhir balasan</span>
+                  </label>
+                </div>
+              </details>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+                  Buat balasan
+                </button>
+                <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+              </div>
+              <p class="kbd-hint">Tip: tekan <kbd>Ctrl</kbd> + <kbd>Enter</kbd> untuk membuat balasan.</p>
+            </form>
+
+            <aside class="card result-card" id="resultCard" aria-live="polite">
+              <div class="result-head">
+                <h3>Balasan</h3>
+                <span class="badge badge-cat" id="resultCategory" hidden></span>
+              </div>
+              <p class="result-note" id="resultNote" hidden></p>
+
+              <div class="empty-state" id="resultEmpty">
+                <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <h4>Belum ada balasan</h4>
+                <p>Isi detail ulasan di sebelah kiri, lalu tekan <strong>Buat balasan</strong>. Draf akan muncul di sini dan bisa Anda edit sebelum disalin.</p>
+              </div>
+
+              <div class="result-body" id="resultBody" hidden>
+                <label class="sr-only" for="reply">Draf balasan</label>
+                <textarea id="reply" rows="10" spellcheck="true"></textarea>
+                <div class="result-meta">
+                  <span id="charCount">0 karakter</span>
+                  <span class="char-warn" id="charWarn" hidden>Panjang — pertimbangkan mempersingkat.</span>
+                </div>
+                <div class="result-actions">
+                  <button class="btn btn-primary" id="copyBtn" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Salin
+                  </button>
+                  <button class="btn btn-ghost" id="copyShopeeBtn" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg> Salin + buka Shopee
+                  </button>
+                  <button class="btn btn-ghost" id="regenBtn" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Variasi lain
+                  </button>
+                  <button class="btn btn-ghost" id="saveBtn" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Simpan
+                  </button>
+                </div>
+                <p class="result-tip"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg> Balasan Shopee tampil publik. Jangan menulis nomor HP, alamat, atau data pribadi di kolom ini.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Mode massal -->
+        <div class="mode-panel" id="panelBatch" role="tabpanel" aria-labelledby="modeBatchBtn" hidden>
+          <div class="card batch-card">
+            <div class="card-head">
+              <div>
+                <h3>Balas banyak ulasan sekaligus</h3>
+                <p class="card-sub">Satu ulasan per baris. Awali dengan rating dan tanda <code>|</code> bila perlu — contoh: <code>2|Barang rusak, sol lepas</code>.</p>
+              </div>
+            </div>
+
+            <div class="batch-options">
+              <div class="field">
+                <label for="batchRating">Rating default</label>
+                <select id="batchRating">
+                  <option value="5">5 bintang</option>
+                  <option value="4">4 bintang</option>
+                  <option value="3">3 bintang</option>
+                  <option value="2">2 bintang</option>
+                  <option value="1">1 bintang</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="label">Nada balasan</span>
+                <div class="segmented segmented-sm" id="batchToneGroup" role="radiogroup" aria-label="Nada balasan massal">
+                  <label><input type="radio" name="batchTone" value="ramah" checked><span>Ramah</span></label>
+                  <label><input type="radio" name="batchTone" value="formal"><span>Formal</span></label>
+                  <label><input type="radio" name="batchTone" value="singkat"><span>Singkat</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="batchReviews">Daftar ulasan</label>
+                <button class="link-btn" id="batchSampleBtn" type="button">Isi 3 contoh</button>
+              </div>
+              <textarea id="batchReviews" rows="7" placeholder="5|Barang bagus, pengiriman cepat&#10;1|Paket belum sampai sudah 10 hari&#10;2|Ukuran kekecilan dan sol lepas"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" id="batchGenerateBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg> Buat semua balasan
+              </button>
+              <button class="btn btn-ghost" id="batchResetBtn" type="button">Bersihkan</button>
+            </div>
+          </div>
+
+          <div class="card batch-result-card" id="batchResultCard" aria-live="polite">
+            <div class="result-head">
+              <h3>Hasil</h3>
+              <span class="badge" id="batchSummary" hidden></span>
+            </div>
+            <div class="empty-state" id="batchEmpty">
+              <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg></span>
+              <h4>Belum ada hasil</h4>
+              <p>Tempel beberapa ulasan (satu per baris), lalu tekan <strong>Buat semua balasan</strong>. Anda bisa mengedit tiap balasan sebelum menyalin.</p>
+            </div>
+            <div id="batchResults" hidden>
+              <div class="batch-actions">
+                <button class="btn btn-primary btn-sm" id="batchCopyAll" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Salin semua</button>
+                <button class="btn btn-ghost btn-sm" id="batchCsv" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Unduh CSV</button>
+                <button class="btn btn-ghost btn-sm" id="batchSaveAll" type="button"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Simpan semua</button>
+              </div>
+              <div class="batch-list" id="batchList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEMPLATE ============ -->
+    <section class="section section-alt" id="template">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pustaka balasan</p>
+          <h2>Template untuk setiap situasi</h2>
+          <p>Pilih kategori dan nada, lihat variasi kalimatnya, lalu pakai langsung. Anda juga bisa menambahkan template sendiri yang ikut dipakai saat membuat balasan.</p>
+        </div>
+
+        <div class="template-layout reveal">
+          <div class="template-list" id="templateList" role="tablist" aria-label="Kategori template"></div>
+
+          <div class="card template-preview">
+            <div class="template-preview-head">
+              <div>
+                <p class="eyebrow">Pratinjau</p>
+                <h3 id="templateTitle">Pujian / Bintang 5</h3>
+              </div>
+              <div class="tone-tabs" id="templateTone" role="tablist" aria-label="Nada template">
+                <button type="button" class="is-active" data-tone="ramah" role="tab" aria-selected="true">Ramah</button>
+                <button type="button" data-tone="formal" role="tab" aria-selected="false">Formal</button>
+                <button type="button" data-tone="singkat" role="tab" aria-selected="false">Singkat</button>
+              </div>
+            </div>
+            <div class="template-bubbles" id="templateBubbles"></div>
+            <button class="btn btn-primary btn-block" id="useTemplateBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Pakai variasi pertama
+            </button>
+            <p class="hint" id="templateNote">Template memakai nama pembeli dan produk yang sedang Anda isi di alat di atas.</p>
+          </div>
+        </div>
+
+        <details class="custom-wrap reveal" id="customWrap">
+          <summary>
+            <span class="custom-summary-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            <span class="custom-summary-text">
+              <strong>Template saya</strong>
+              <small>Tambahkan gaya balasan Anda sendiri. Template ini dipakai lebih dulu saat membuat balasan.</small>
+            </span>
+            <span class="badge" id="customCount">0</span>
+          </summary>
+          <div class="custom-grid">
+            <form class="custom-form" id="customForm" novalidate>
+              <h3 id="customFormTitle">Tambah template</h3>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="customCategory">Kategori</label>
+                  <select id="customCategory"></select>
+                </div>
+                <div class="field">
+                  <label for="customTone">Nada</label>
+                  <select id="customTone">
+                    <option value="ramah">Ramah</option>
+                    <option value="formal">Formal</option>
+                    <option value="singkat">Singkat</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="customText">Teks balasan</label>
+                <textarea id="customText" rows="4" maxlength="800" placeholder="Contoh: Terima kasih, Kak{nama}! Senang {produk} sesuai harapan. Ditunggu order berikutnya ya."></textarea>
+                <p class="hint">Gunakan <code>{nama}</code> untuk nama pembeli dan <code>{produk}</code> untuk nama produk. Keduanya terisi otomatis.</p>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary btn-sm" id="customSubmit" type="submit">Simpan template</button>
+                <button class="btn btn-ghost btn-sm" id="customCancel" type="button" hidden>Batal edit</button>
+              </div>
+            </form>
+
+            <div class="custom-list-wrap">
+              <div class="custom-list" id="customList"></div>
+              <p class="mini-empty" id="customEmpty">Belum ada template sendiri. Template bawaan tetap bisa dipakai.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ RIWAYAT ============ -->
+    <section class="section" id="riwayat">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Arsip lokal</p>
+          <h2>Riwayat balasan</h2>
+          <p>Balasan yang Anda simpan tersimpan di perangkat ini. Ekspor sebagai cadangan atau pindahkan ke perangkat lain.</p>
+        </div>
+
+        <div class="history-toolbar reveal">
+          <div class="search-box">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="sr-only" for="historySearch">Cari riwayat</label>
+            <input id="historySearch" type="search" placeholder="Cari ulasan, balasan, pembeli…" autocomplete="off">
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost btn-sm" id="exportJsonBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Backup</button>
+            <button class="btn btn-ghost btn-sm" id="importBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Impor</button>
+            <button class="btn btn-ghost btn-sm" id="exportCsvBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> CSV</button>
+            <button class="btn btn-danger btn-sm" id="clearHistoryBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Hapus semua</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+
+        <p class="history-count" id="historyCount">0 balasan tersimpan</p>
+        <div class="history-list" id="historyList"></div>
+        <div class="empty-state empty-history" id="historyEmpty">
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></span>
+          <h4>Belum ada riwayat</h4>
+          <p>Setelah membuat balasan, tekan <strong>Simpan</strong> untuk menyimpannya di sini. Riwayat tetap ada meski halaman ditutup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIPS ============ -->
+    <section class="section section-alt" id="tips">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Panduan singkat</p>
+          <h2>Balasan yang baik, bukan sekadar cepat</h2>
+          <p>Empat aturan sederhana yang membuat ulasan negatif tidak berubah jadi masalah yang lebih besar.</p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="tip-card reveal"><span class="tip-no">01</span><h3>Balas dalam 1×24 jam</h3><p>Terutama untuk bintang 1–3. Respon cepat menunjukkan toko Anda peduli dan masih aktif.</p></article>
+          <article class="tip-card reveal"><span class="tip-no">02</span><h3>Jangan minta data pribadi</h3><p>Balasan ulasan tampil publik. Arahkan pembicaraan ke chat Shopee, jangan tulis nomor HP atau alamat.</p></article>
+          <article class="tip-card reveal"><span class="tip-no">03</span><h3>Akui, lalu tawarkan solusi</h3><p>Minta maaf singkat, jelaskan langkah penyelesaiannya, dan hindari berdebat dengan pembeli.</p></article>
+          <article class="tip-card reveal"><span class="tip-no">04</span><h3>Variasikan kalimat</h3><p>Gunakan “Variasi lain” agar balasan tidak identik untuk semua pembeli. Sesuaikan dengan kasusnya.</p></article>
+        </div>
+
+        <div class="notice reveal">
+          <span class="notice-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <div>
+            <h3>Balesin tidak terhubung ke akun Shopee</h3>
+            <p>App ini membantu menyusun teks balasan dan menyimpannya di perangkat Anda. Anda tetap membuka <a href="https://seller.shopee.co.id/" target="_blank" rel="noopener">Seller Centre</a> untuk menempel dan mengirim balasan. Balesin tidak meminta password, OTP, atau token akun.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow">Pasang sekali, pakai kapan saja</p>
+          <h2>Balesin di layar utama HP Anda</h2>
+          <p>Setelah dipasang, Balesin bisa dibuka seperti aplikasi biasa — termasuk saat koneksi sedang buruk.</p>
+        </div>
+        <button class="btn btn-light js-install" id="installFooter" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Instal aplikasi
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Balesin, kembali ke atas">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <span class="brand-text">Balesin<span class="brand-dot">.</span></span>
+        </a>
+        <p>Asisten balas ulasan untuk seller UMKM. Dibuat ringan, offline-first, dan tanpa akun.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <a href="#alat">Alat</a>
+        <a href="#template">Template</a>
+        <a href="#riwayat">Riwayat</a>
+        <a href="#tips">Tips</a>
+        <a href="https://seller.shopee.co.id/" target="_blank" rel="noopener">Seller Centre ↗</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Balesin. Bukan aplikasi resmi Shopee dan tidak berafiliasi dengan Shopee.</p>
+      <p>100% diproses di perangkat Anda.</p>
+    </div>
+  </footer>
+
+  <div class="install-help" id="installHelp" hidden>
+    <div class="install-help-card" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+      <span class="install-help-icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
+      <h2 id="installHelpTitle">Pasang Balesin</h2>
+      <p>Di Chrome, buka menu <strong>⋮</strong> lalu pilih <strong>“Instal aplikasi”</strong> atau <strong>“Tambahkan ke layar utama”</strong>.</p>
+      <p class="install-help-note">Jika opsi itu belum muncul, pastikan halaman dibuka lewat alamat <strong>https://</strong> atau localhost, lalu muat ulang.</p>
+      <button class="btn btn-primary btn-block" type="button" id="installHelpClose">Mengerti</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
